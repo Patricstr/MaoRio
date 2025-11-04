@@ -1,0 +1,72 @@
+[gd_scene load_steps=9 format=3 uid="uid://3sm5se4ehbr0"]
+
+[ext_resource type="Script" uid="uid://bnaahp2uatd7l" path="res://Control/failed_menu.gd" id="1_qti0j"]
+[ext_resource type="Texture2D" uid="uid://ckf7yowessodf" path="res://Control/menu_pic/star_outline.png" id="2_6by1f"]
+[ext_resource type="Texture2D" uid="uid://ump3q6ms5u3y" path="res://Control/menu_pic/frame.png" id="2_268m1"]
+[ext_resource type="Texture2D" uid="uid://cidnxkjw2ekee" path="res://Control/menu_pic/next.png" id="4_5kj1o"]
+[ext_resource type="Texture2D" uid="uid://cvq7e7a63844r" path="res://Control/menu_pic/again.png" id="5_uu6ss"]
+[ext_resource type="Texture2D" uid="uid://bo7vaiskdltso" path="res://Control/menu_pic/menu.png" id="6_5uk4d"]
+
+[sub_resource type="Curve" id="Curve_b0tak"]
+_data = [Vector2(0.413979, 0.505618), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_adsbt"]
+curve = SubResource("Curve_b0tak")
+
+[node name="failed_menu" type="CanvasLayer"]
+visible = false
+script = ExtResource("1_qti0j")
+
+[node name="background_color" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(5, 720)
+texture = SubResource("CurveTexture_adsbt")
+
+[node name="frame" type="Sprite2D" parent="."]
+position = Vector2(432, 160)
+scale = Vector2(3.25, 3.5)
+texture = ExtResource("2_268m1")
+centered = false
+
+[node name="stars" type="Node2D" parent="."]
+
+[node name="star1" type="Sprite2D" parent="stars"]
+position = Vector2(544, 320)
+scale = Vector2(0.5, 0.533334)
+texture = ExtResource("2_6by1f")
+
+[node name="star2" type="Sprite2D" parent="stars"]
+position = Vector2(640, 304)
+scale = Vector2(0.75, 0.8)
+texture = ExtResource("2_6by1f")
+
+[node name="star3" type="Sprite2D" parent="stars"]
+position = Vector2(736, 320)
+scale = Vector2(0.484375, 0.5125)
+texture = ExtResource("2_6by1f")
+
+[node name="choices" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="next" type="TouchScreenButton" parent="choices"]
+modulate = Color(1, 1, 1, 0.392157)
+position = Vector2(528, 416)
+scale = Vector2(0.882353, 0.842105)
+texture_normal = ExtResource("4_5kj1o")
+
+[node name="again" type="TouchScreenButton" parent="choices"]
+position = Vector2(688, 416)
+scale = Vector2(0.777778, 0.8)
+texture_normal = ExtResource("5_uu6ss")
+
+[node name="menu" type="TouchScreenButton" parent="choices"]
+position = Vector2(608, 416)
+scale = Vector2(1.33333, 1.33333)
+texture_normal = ExtResource("6_5uk4d")
+
+[connection signal="pressed" from="choices/again" to="." method="_on_again_pressed"]
+[connection signal="pressed" from="choices/menu" to="." method="_on_menu_pressed"]

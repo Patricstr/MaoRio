@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://bkwbwgjh2gyn8"]
+
+[ext_resource type="Texture2D" uid="uid://wt83l6reiycv" path="res://Object/boxCoin_disabled.png" id="1_4jsbv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oimp1"]
+size = Vector2(64, 64)
+
+[node name="coinblock_disabled" type="StaticBody2D"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_4jsbv")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_oimp1")

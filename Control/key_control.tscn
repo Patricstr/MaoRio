@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://bfxdihhmkr4qh"]
+
+[ext_resource type="Script" uid="uid://chgju53os2q3c" path="res://Control/control.gd" id="1_v473a"]
+[ext_resource type="Texture2D" uid="uid://d0talf3oeupq" path="res://Control/flatDark23.png" id="2_r2f5b"]
+[ext_resource type="Texture2D" uid="uid://da7vfdgi2gvaa" path="res://Control/flatDark24.png" id="3_xs3mk"]
+[ext_resource type="Texture2D" uid="uid://vubptgkg0v84" path="res://Control/flatDark44.png" id="4_gs6wb"]
+[ext_resource type="Texture2D" uid="uid://cvq7e7a63844r" path="res://Control/menu_pic/again.png" id="5_xs3mk"]
+[ext_resource type="Texture2D" uid="uid://660a6jgp512d" path="res://Control/flatDark32.png" id="6_xs3mk"]
+[ext_resource type="Texture2D" uid="uid://4chmquuxwdv6" path="res://Control/flatDark20.png" id="7_gs6wb"]
+
+[node name="KeyControl" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_v473a")
+
+[node name="left" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.607843)
+position = Vector2(64, 544)
+scale = Vector2(1.6, 1.6)
+texture_normal = ExtResource("2_r2f5b")
+
+[node name="right" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.607843)
+position = Vector2(288, 544)
+scale = Vector2(1.6, 1.6)
+texture_normal = ExtResource("3_xs3mk")
+
+[node name="jump" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.607843)
+position = Vector2(1024, 544)
+scale = Vector2(1.6, 1.6)
+texture_normal = ExtResource("4_gs6wb")
+
+[node name="restart" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.607843)
+position = Vector2(816, 48)
+scale = Vector2(1.24444, 1.4)
+texture_normal = ExtResource("5_xs3mk")
+
+[node name="menu" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.607843)
+position = Vector2(960, 48)
+scale = Vector2(2.33333, 2.33333)
+texture_normal = ExtResource("6_xs3mk")
+
+[node name="start" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.607843)
+position = Vector2(1104, 48)
+scale = Vector2(2.33333, 2.33333)
+texture_normal = ExtResource("7_gs6wb")
+
+[connection signal="pressed" from="left" to="." method="_on_left_pressed"]
+[connection signal="released" from="left" to="." method="_on_left_released"]
+[connection signal="pressed" from="right" to="." method="_on_right_pressed"]
+[connection signal="released" from="right" to="." method="_on_right_released"]
+[connection signal="pressed" from="jump" to="." method="_on_jump_pressed"]
+[connection signal="released" from="jump" to="." method="_on_jump_released"]
+[connection signal="pressed" from="restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="start" to="." method="_on_start_pressed"]

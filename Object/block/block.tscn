@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cgsa4qa13y88s"]
+
+[ext_resource type="Texture2D" uid="uid://fou3waj35u3f" path="res://Object/castleCenter_rounded.png" id="1_c0ywh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0a0cm"]
+size = Vector2(64, 64)
+
+[node name="block" type="StaticBody2D"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_c0ywh")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_0a0cm")

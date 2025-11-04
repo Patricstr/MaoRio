@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://umgkkhu8xea"]
+
+[ext_resource type="Script" uid="uid://b7cb1ckcegxkf" path="res://Object/block/limit_block.gd" id="1_c7gp6"]
+[ext_resource type="Texture2D" uid="uid://fou3waj35u3f" path="res://Object/castleCenter_rounded.png" id="2_i2mnj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0a0cm"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8g76"]
+size = Vector2(44, 50)
+
+[node name="limit_block" type="StaticBody2D"]
+collision_layer = 16
+script = ExtResource("1_c7gp6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("2_i2mnj")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_0a0cm")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(32, 16)
+shape = SubResource("RectangleShape2D_d8g76")
+debug_color = Color(1, 0.299894, 0.238238, 0.42)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

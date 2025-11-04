@@ -1,0 +1,94 @@
+[gd_scene load_steps=8 format=3 uid="uid://ccmlfqypdajst"]
+
+[ext_resource type="Texture2D" uid="uid://4feaauyucaqw" path="res://Object/flagRed2.png" id="1_3mwj8"]
+[ext_resource type="Script" uid="uid://cqnxehug2pja8" path="res://Object/flag.gd" id="1_6g6vf"]
+[ext_resource type="AudioStream" uid="uid://8h3su6s3hny8" path="res://Audio/Success.ogg" id="3_bgwt2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3mwj8"]
+size = Vector2(60, 64)
+
+[sub_resource type="Animation" id="Animation_gq5uw"]
+resource_name = "default"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_6g6vf"]
+resource_name = "success_ani"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gq5uw"]
+_data = {
+&"default": SubResource("Animation_gq5uw"),
+&"success_ani": SubResource("Animation_6g6vf")
+}
+
+[node name="Flag" type="Area2D"]
+collision_layer = 0
+script = ExtResource("1_6g6vf")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_3mwj8")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(30, 32)
+shape = SubResource("RectangleShape2D_3mwj8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_gq5uw")
+}
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_bgwt2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

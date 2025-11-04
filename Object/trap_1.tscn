@@ -1,0 +1,77 @@
+[gd_scene load_steps=5 format=3 uid="uid://nr5nw0k54muv"]
+
+[ext_resource type="Texture2D" uid="uid://dfmgxjf8k4k2o" path="res://Object/snowCenter.png" id="1_eaex4"]
+[ext_resource type="Script" uid="uid://bamqqd450vwsa" path="res://Object/trap_1.gd" id="1_twfsh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_twfsh"]
+size = Vector2(128, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fmwk8"]
+size = Vector2(16, 64)
+
+[node name="trap_1" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_twfsh")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="SnowCenter" type="Sprite2D" parent="Node2D"]
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_eaex4")
+centered = false
+
+[node name="SnowCenter4" type="Sprite2D" parent="Node2D"]
+position = Vector2(64, 64)
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_eaex4")
+centered = false
+
+[node name="SnowCenter5" type="Sprite2D" parent="Node2D"]
+position = Vector2(64, 128)
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_eaex4")
+centered = false
+
+[node name="SnowCenter6" type="Sprite2D" parent="Node2D"]
+position = Vector2(64, 160)
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_eaex4")
+centered = false
+
+[node name="SnowCenter11" type="Sprite2D" parent="Node2D"]
+position = Vector2(-7.62939e-06, 160)
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_eaex4")
+centered = false
+
+[node name="SnowCenter7" type="Sprite2D" parent="Node2D"]
+position = Vector2(-7.62939e-06, 64)
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_eaex4")
+centered = false
+
+[node name="SnowCenter10" type="Sprite2D" parent="Node2D"]
+position = Vector2(-1.52588e-05, 128)
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_eaex4")
+centered = false
+
+[node name="SnowCenter2" type="Sprite2D" parent="Node2D"]
+position = Vector2(64, -7.62939e-06)
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_eaex4")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(64, 32)
+shape = SubResource("RectangleShape2D_twfsh")
+
+[node name="TriggerArea" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="trigger" type="CollisionShape2D" parent="TriggerArea"]
+position = Vector2(48, -32)
+shape = SubResource("RectangleShape2D_fmwk8")
+
+[connection signal="body_entered" from="TriggerArea" to="." method="_on_trigger_area_body_entered"]

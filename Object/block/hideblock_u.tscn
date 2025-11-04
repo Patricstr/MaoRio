@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://csxlsdl54y4qs"]
+
+[ext_resource type="Script" uid="uid://uetkokbwf7ct" path="res://Object/block/hideblock_u.gd" id="1_3hn1f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjfp3"]
+size = Vector2(64, 10)
+
+[node name="hideblock_up" type="Node2D"]
+script = ExtResource("1_3hn1f")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(32, -5)
+scale = Vector2(0.75, 1)
+shape = SubResource("RectangleShape2D_kjfp3")
+debug_color = Color(0.560396, 0.412462, 0.962592, 0.42)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

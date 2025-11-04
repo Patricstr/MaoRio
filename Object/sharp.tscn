@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://bl4fx8ydgswil"]
+
+[ext_resource type="Script" uid="uid://ck3mjersas1es" path="res://Object/sharp.gd" id="1_1tovj"]
+[ext_resource type="Texture2D" uid="uid://bxj15qmnkk30f" path="res://Object/spikes.png" id="1_bbo2t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1tovj"]
+size = Vector2(64, 27)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbo2t"]
+size = Vector2(62, 29)
+
+[node name="sharp" type="CharacterBody2D"]
+collision_layer = 32
+collision_mask = 16
+script = ExtResource("1_1tovj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.914, 0.914)
+texture = ExtResource("1_bbo2t")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 49.5)
+shape = SubResource("RectangleShape2D_1tovj")
+
+[node name="sharpArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="sharpColl" type="CollisionShape2D" parent="sharpArea"]
+position = Vector2(32, 48.5)
+shape = SubResource("RectangleShape2D_bbo2t")

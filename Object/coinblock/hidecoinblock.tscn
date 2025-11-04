@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://6xkk0cp4vlpv"]
+
+[ext_resource type="Script" uid="uid://dudfm5r20axpd" path="res://Object/coinblock/hidecoinblock.gd" id="1_yq6y3"]
+[ext_resource type="AudioStream" uid="uid://bhcx4vlar74hy" path="res://Audio/getcoin.ogg" id="2_2ved1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ved1"]
+size = Vector2(64, 10)
+
+[node name="hidecoinblock" type="Node2D"]
+script = ExtResource("1_yq6y3")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(32, 69)
+scale = Vector2(0.75, 1)
+shape = SubResource("RectangleShape2D_2ved1")
+debug_color = Color(0.630455, 0.529543, 0, 0.42)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_2ved1")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

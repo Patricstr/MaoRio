@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://difnhda5pvvoh"]
+
+[ext_resource type="Texture2D" uid="uid://dl3uqscvlpcvp" path="res://Object/coinGold.png" id="1_y4k5i"]
+
+[node name="Data" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CoinGold" type="Sprite2D" parent="."]
+scale = Vector2(0.914286, 0.914286)
+texture = ExtResource("1_y4k5i")
+centered = false
+
+[node name="TextEdit" type="TextEdit" parent="."]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 224.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 32
+text = " 0 / 10"
+editable = false
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+virtual_keyboard_enabled = false
+middle_mouse_paste_enabled = false
+empty_selection_clipboard_enabled = false

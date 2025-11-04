@@ -1,0 +1,88 @@
+[gd_scene load_steps=8 format=3 uid="uid://52qvv7f46h8r"]
+
+[ext_resource type="Script" uid="uid://bluhp4uffimph" path="res://Object/trap.gd" id="1_fodph"]
+[ext_resource type="PackedScene" uid="uid://cgsa4qa13y88s" path="res://Object/block/block.tscn" id="2_s8tqn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_426nr"]
+size = Vector2(64, 16)
+
+[sub_resource type="Animation" id="Animation_s2cjx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("block2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(688, 400)]
+}
+
+[sub_resource type="Animation" id="Animation_hjbjf"]
+resource_name = "default"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("block2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(688, 400)]
+}
+
+[sub_resource type="Animation" id="Animation_426nr"]
+resource_name = "move_ani"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("block2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(688, 400), Vector2(688, 160)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ygg8v"]
+_data = {
+&"RESET": SubResource("Animation_s2cjx"),
+&"default": SubResource("Animation_hjbjf"),
+&"move_ani": SubResource("Animation_426nr")
+}
+
+[node name="blocks" type="Node2D"]
+script = ExtResource("1_fodph")
+
+[node name="block" parent="." instance=ExtResource("2_s8tqn")]
+position = Vector2(624, 480)
+
+[node name="block2" parent="." instance=ExtResource("2_s8tqn")]
+position = Vector2(688, 400)
+
+[node name="block3" parent="." instance=ExtResource("2_s8tqn")]
+position = Vector2(752, 320)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(656, 320)
+shape = SubResource("RectangleShape2D_426nr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ygg8v")
+}
+autoplay = "default"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
